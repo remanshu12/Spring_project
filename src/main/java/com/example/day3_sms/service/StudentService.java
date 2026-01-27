@@ -4,16 +4,40 @@ import com.example.day3_sms.model.StudentModel;
 import com.example.day3_sms.repository.StudentRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class StudentService {
+
     private final StudentRepository repository;
-    public StudentService(StudentRepository repository) {
-        this.repository = repository;
+
+    public StudentService(StudentRepository Repository) {
+        this.repository = Repository;
     }
-    // create
 
     public StudentModel addStudent(StudentModel student) {
         return repository.save(student);
     }
+
+    // Display students
+    public List<StudentModel> getStudent(){
+        return repository.findAll();
+    }
+
+    // Update
+    public StudentModel updateStudent(String id, StudentModel student){
+        StudentModel existingStudent = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Student not found"));
+        existingStudent.setName(student.getName());
+        existingStudent.setAge(student.getAge());
+        existingStudent.setEmail(student.getEmail());
+
+        return repository.save(existingStudent);
+    }
+
+    public void deleteStudent(String id){
+        repository.deleteById(id);
+    }
+
 
 }
